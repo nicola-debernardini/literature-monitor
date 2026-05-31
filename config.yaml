@@ -1,0 +1,115 @@
+# Literature monitoring configuration for Metabioinfomics Lab
+# Edit keywords and thresholds here without touching Python code.
+
+fetch:
+  default_days: 14
+  biorxiv_categories:
+    - microbiology
+    - bioinformatics
+    - genomics
+    - systems biology
+    - ecology
+
+scoring:
+  min_score: 2          # minimum total keyword hits to include a paper
+  title_weight: 2       # multiplier for hits in the title vs abstract
+
+high_interest:
+  min_abstract_views: 1000
+  min_pdf_downloads: 200
+  min_altmetric_score: 20
+  min_versions: 3
+
+topics:
+  - name: "Genome-Scale Modeling & Flux Balance Analysis"
+    tag: gem_fba
+    keywords:
+      - genome-scale model
+      - genome scale model
+      - flux balance analysis
+      - FBA
+      - metabolic reconstruction
+      - constraint-based model
+      - metabolic network
+      - stoichiometric model
+
+  - name: "Metagenomics & Metatranscriptomics"
+    tag: omics
+    keywords:
+      - metagenomics
+      - metatranscriptomics
+      - metagenome-assembled genome
+      - MAG
+      - binning
+      - metagenome assembled genome
+      - shotgun sequencing
+      - metagenomic
+
+  - name: "Single-Cell Omics & Phage-Host Interactions"
+    tag: single_cell
+    keywords:
+      - single-cell
+      - single cell
+      - microfluidic
+      - droplet sequencing
+      - phage-host
+      - phage host
+      - bacteriophage
+      - prophage
+      - viral interaction
+
+  - name: "Volatile Fatty Acids & Platform Chemicals"
+    tag: vfa_chemicals
+    keywords:
+      - volatile fatty acids
+      - VFA
+      - platform chemicals
+      - acetate
+      - propionate
+      - butyrate
+      - short-chain fatty acids
+      - SCFA
+      - carboxylate
+
+  - name: "Microbial Ecology, Coalescence & Syntrophy"
+    tag: ecology
+    keywords:
+      - coalescence
+      - syntrophy
+      - syntrophic
+      - methanogenic archaea
+      - microbial community
+      - microbial ecology
+      - Methanobacterium
+      - Methanosarcina
+      - Methanosaeta
+      - Syntrophomonas
+      - anaerobic community
+
+  - name: "AI/ML for Anaerobic Digestion"
+    tag: ai_ad
+    keywords:
+      - machine learning anaerobic
+      - deep learning biogas
+      - neural network anaerobic
+      - predictive model biogas
+      - artificial intelligence anaerobic
+      - process optimization anaerobic
+      - real-time monitoring biogas
+      - digital twin anaerobic
+      - random forest anaerobic
+      - LSTM anaerobic
+
+  - name: "CO₂ Valorisation & Biogas Upgrading"
+    tag: co2
+    keywords:
+      - CO2 conversion
+      - carbon capture anaerobic
+      - power-to-gas
+      - renewable hydrogen
+      - biological methanation
+      - hydrogenotrophic methanogenesis
+      - biogas upgrading
+      - biomethane
+      - carbon fixation anaerobic
+      - electro-methanogenesis
