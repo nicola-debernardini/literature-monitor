@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Purpose
 
-Automated literature monitoring system for the **Metabioinfomics Lab** (PI: Stefano Campanaro, https://www.metabioinfomicslab.it/). The system tracks emerging research and high-interest preprints in microbiology and bioinformatics, with emphasis on anaerobic digestion microbial communities.
+Automated literature monitoring system for the **Metabioinfomics Lab** (https://www.metabioinfomicslab.it/). The system tracks emerging research and high-interest preprints in microbiology and bioinformatics, with emphasis on anaerobic digestion microbial communities.
 
 Active lab projects to keep in mind: **SIGMA**, **C3AnaeroBi**, and **AI4AD**. See descriptions below.
 
@@ -33,6 +33,7 @@ Use these in boolean combinations when querying APIs:
 **Ecology**: `coalescence`, `microbial community`, `methanogenic archaea`, `syntrophy`  
 **Chemistry**: `volatile fatty acids`, `VFA`, `platform chemicals`, `acetate`, `propionate`, `butyrate`  
 **Organisms**: `Methanobacterium`, `Methanosarcina`, `Methanosaeta`, `Syntrophomonas`, `Clostridium`
+**AI/ML & process control**: `machine learning`, `deep learning`, `LSTM`, `random forest`, `gradient boosting`, `explainable AI`, `digital twin`, `soft sensor`, `fault detection`, `real-time monitoring`, `process control`, `data-driven model`, `methane yield prediction`, `biogas yield prediction`, `feedstock characterization`
 
 ---
 
@@ -72,6 +73,18 @@ A preprint is considered high-interest if **any** of the following:
 4. `published` field transitions from `"NA"` to a DOI (recently accepted to a journal)
 
 Prioritize preprints where `version = "1"` and date is within the last 14 days — these are the freshest findings.
+
+---
+
+## Filtering & Deprioritisation Rules
+
+Apply these rules during scoring to reduce noise:
+
+- **Eukaryote-focused**: discard or heavily penalise papers centred on eukaryotic organisms (plants, fungi, animals, human host). The lab works exclusively with prokaryotic communities.
+- **Gut microbiome / food fermentation only**: deprioritise unless the paper introduces a method (binner, annotator, metabolic reconstruction tool) directly transferable to AD systems.
+- **Clinical / medical framing**: discard papers where the primary context is disease, therapeutics, or patient cohorts — even if anaerobic bacteria are mentioned.
+- **Generic ML with no microbiology link**: deprioritise AI/ML papers that benchmark on standard datasets with no connection to bioprocess or microbial systems.
+- **Low keyword specificity**: if a paper matches only broad terms (`microbial community`, `acetate`) with no AD-specific signal, keep it only if the Altmetric or usage score is high.
 
 ---
 

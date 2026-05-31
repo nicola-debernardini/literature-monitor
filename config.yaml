@@ -99,6 +99,15 @@ topics:
       - digital twin anaerobic
       - random forest anaerobic
       - LSTM anaerobic
+      - gradient boosting anaerobic
+      - explainable AI biogas
+      - soft sensor anaerobic
+      - fault detection anaerobic
+      - process control anaerobic
+      - data-driven model anaerobic
+      - methane yield prediction
+      - biogas yield prediction
+      - feedstock characterization anaerobic
 
   - name: "CO₂ Valorisation & Biogas Upgrading"
     tag: co2
